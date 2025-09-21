@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Offline Certificate Verifier</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- ✅ QR Code decoding library (jsQR) -->
+  <script src="https://unpkg.com/jsqr/dist/jsQR.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Offline QR-Based Certificate Verification</h1>
+  </header>
+
+  <main>
+    <section class="actions">
+      <button id="start-scan">📷 Scan QR Code</button>
+      <label class="upload-btn">
+        📄 Upload Certificate
+        <input type="file" id="certificate-file" accept=".json"/>
+      </label>
+    </section>
+
+    <section id="result" class="hidden">
+      <h2>Verification Result</h2>
+      <pre id="result-text"></pre>
+    </section>
+
+    <section id="video-section" class="hidden">
+      <video id="qr-video" autoplay playsinline></video>
+      <button id="stop-scan">⏹ Stop Scan</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>Secure • Offline • Instant</p>
+  </footer>
+
+  <!-- ✅ Local project scripts -->
+  <script src="certificateUpload.js"></script>
+  <script src="qrScanner.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
